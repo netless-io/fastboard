@@ -1,4 +1,12 @@
-import { InvisiblePlugin, RoomPhase, autorun, isPlayer, isRoom, toJS } from "white-web-sdk";
+import {
+  InvisiblePlugin,
+  RoomPhase,
+  autorun,
+  isPlayer,
+  isRoom,
+  reportRoomInitializationProgress,
+  toJS,
+} from "white-web-sdk";
 import type { ApplianceMultiPlugin } from "@netless/appliance-plugin";
 
 export async function loadApplianceMultiPluginModule(): Promise<{
@@ -12,5 +20,6 @@ export async function loadApplianceMultiPluginModule(): Promise<{
     isPlayer,
     InvisiblePlugin,
     RoomPhase,
-  }) as Promise<{ ApplianceMultiPlugin: typeof ApplianceMultiPlugin }>;
+    reportRoomInitializationProgress,
+  });
 }

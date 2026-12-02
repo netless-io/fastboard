@@ -9,6 +9,7 @@
   import ZoomControl from "../ZoomControl";
   import PageControl from "../PageControl";
   import Toolbar from "../Toolbar";
+  import { observeFocusedToolbar } from "./focused-toolbar";
 
   export let app: FastboardApp | null | undefined = null;
   export let theme: Theme = "light";
@@ -21,7 +22,6 @@
   export let force_show_page_control: boolean | undefined = undefined;
 
   const name = "fastboard";
-  const AppsShowToolbar = ["DocsViewer", "Slide", "PDFjs"];
 
   let container: HTMLDivElement;
   let layout: "hidden" | "toolbar-only" | "visible" = "hidden";
@@ -29,15 +29,15 @@
 
   $: writable = app?.writable;
   $: boxState = app?.boxState;
-  $: focusedApp = app?.focusedApp;
   $: visibleApps = app?.visibleApps;
+  $: showFocusedToolbar = observeFocusedToolbar(app);
 
   $: if (!$writable) {
     layout = "hidden";
   } else if (app?.appInMainViewPlugin) {
     if ($visibleApps && $visibleApps.size > 0) {
-      if ( $boxState === "maximized" ) {
-        if (AppsShowToolbar.some(kind => ($focusedApp || "").includes(kind))) {
+      if ($boxState === "maximized") {
+        if ($showFocusedToolbar) {
           layout = "toolbar-only";
         } else {
           layout = "hidden";
@@ -49,7 +49,7 @@
       layout = "visible";
     }
   } else if ($boxState === "maximized") {
-    if ($focusedApp && AppsShowToolbar.some(kind => ($focusedApp || "").includes(kind))) {
+    if ($showFocusedToolbar) {
       layout = "toolbar-only";
     } else {
       layout = "hidden";

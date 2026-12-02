@@ -1,5 +1,8 @@
+import { ResizeObserver as ResizeObserverPolyfill } from "@juggle/resize-observer";
 import type { Writable } from "svelte/store";
 import type { SvelteAction } from "../typings";
+
+const Observer = typeof ResizeObserver === "undefined" ? ResizeObserverPolyfill : ResizeObserver;
 
 export const height: SvelteAction<Writable<number>> = function (node, height) {
   const styles = getComputedStyle(node);
@@ -9,7 +12,7 @@ export const height: SvelteAction<Writable<number>> = function (node, height) {
     (parseInt(styles.borderTopWidth) || 0) +
     (parseInt(styles.borderBottomWidth) || 0);
 
-  const observer = new ResizeObserver(() => {
+  const observer = new Observer(() => {
     height.set(node.getBoundingClientRect().height - paddings);
   });
 
@@ -26,7 +29,7 @@ export const height: SvelteAction<Writable<number>> = function (node, height) {
 };
 
 export const scrollHeight: SvelteAction<Writable<number>> = function (node, height) {
-  const observer = new ResizeObserver(() => {
+  const observer = new Observer(() => {
     height.set(node.scrollHeight);
   });
 

@@ -10,6 +10,40 @@
 
 [@netless/window-manager](https://www.npmjs.com/package/@netless/window-manager) 从1.0.10版本开始, 添加了 [`useBoxesStatus`](https://github.com/netless-io/window-manager/blob/master/README.zh-cn.md#%E7%8B%AC%E7%AB%8B%E7%AE%A1%E7%90%86%E7%AA%97%E5%8F%A3%E7%8A%B6%E6%80%81) 配置用于开启[netless-app](https://github.com/netless-io/netless-app)窗口状态可以独立管理.
 
+## 入房埋点与动态 PPT 配置
+
+通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版由宿主通过 `register` 注册 Slide。
+
+宿主可在入房前通过 `register` 配置 `PDFjs` 和 `Quill`。 `DocsViewer` 和 `Presentation` 由 WindowManager 提供。Plyr 使用 OSS 上的 `@netless/app-plyr@0.2.13`。
+
+```ts
+import { createFastboard, registerSlide } from "@netless/fastboard";
+
+await registerSlide({
+  resourceTimeout: 45_000,
+  resourceMaxRetries: 3,
+  onResourceMaxRetries: (url, error) => {
+    console.warn(url.split("?")[0], error.message);
+  },
+});
+
+const app = await createFastboard({
+  sdkConfig: { appIdentifier, region: "cn-hz" },
+  joinRoom: {
+    uuid,
+    roomToken,
+    uid,
+    callbacks: {
+      onRoomInitializationProgress: event => {
+        console.info(event.stage, event.status, event.elapsedMs);
+      },
+    },
+  },
+});
+```
+
+`resourceTimeout` 的单位为毫秒，省略时使用 Slide 的默认值 15000。每次 `registerSlide` 会替换之前的 Slide 选项，配置由同一 WindowManager 运行时内的房间共享。
+
 ## 目录
 
 - [安装](#install)
@@ -656,7 +690,7 @@ const fastboard = await createFastboard({
 
 - `@netless/window-manager-maths-kit-extend`：当前联调基线使用 `0.0.3`。
 - `@netless/window-manager-paste-extend`：当前联调基线使用 `0.0.6`。
-- `@netless/app-plyr`：当前联调基线使用 `0.2.12`。
+- `@netless/app-plyr` 默认从 OSS 加载 `0.2.13`。iOS 12.5.8 的 Full 真实房间已验证 MP4 播放、暂停和续播。
 
 ### 暂未纳入当前 full 兼容基线
 - `@netless/window-manager-ai-extend`。
