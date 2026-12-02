@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
 import test from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { build, transformSync } from "esbuild";
+import * as stores from "svelte/store";
 
 // These integration cases use sibling candidate sources in the managed workspace.
 // Standalone Fastboard CI still runs all factory/lifecycle tests without sibling repositories.
@@ -296,6 +298,76 @@ test("Slide binds hooks once per emitter and replaces prior options", async () =
   await registerSlide({});
   assert.equal(hooked.length, 2);
   assert.equal(hooked[1], emitter);
+});
+
+const toolbarSource = readFileSync(
+  "packages/fastboard-ui/src/components/Fastboard/focused-toolbar.ts",
+  "utf8"
+);
+const toolbarModule = { exports: {} };
+new Function(
+  "module",
+  "exports",
+  "require",
+  transformSync(toolbarSource, {
+    format: "cjs",
+    loader: "ts",
+  }).code
+)(toolbarModule, toolbarModule.exports, name => {
+  assert.equal(name, "svelte/store");
+  return stores;
+});
+const { observeFocusedToolbar } = toolbarModule.exports;
+
+test("maximized document toolbar uses synchronized metadata before local proxy registration", () => {
+  const focusedApp = stores.writable(undefined);
+  const manager = { apps: { slide: { kind: "Slide" } }, queryOne: () => undefined };
+  const toolbar = observeFocusedToolbar({ manager, focusedApp });
+  focusedApp.set("slide");
+  assert.equal(stores.get(toolbar), true);
+  focusedApp.set(undefined);
+  assert.equal(stores.get(toolbar), false);
+});
+
+test("remote document list refreshes toolbar without another focus change", () => {
+  const focusedApp = stores.writable("remote");
+  const emitter = new EventEmitter();
+  const apps = {};
+  const proxies = {};
+  const manager = { apps, emitter, queryOne: id => proxies[id] };
+  let visible;
+  const unsubscribe = observeFocusedToolbar({ manager, focusedApp }).subscribe(value => {
+    visible = value;
+  });
+  assert.equal(visible, false);
+  apps.remote = { kind: "Presentation" };
+  emitter.emit("appsChange", ["remote"]);
+  assert.equal(visible, true);
+  proxies.remote = { kind: "Presentation" };
+  focusedApp.set("other");
+  assert.equal(visible, false);
+  focusedApp.set("remote");
+  assert.equal(visible, true);
+  unsubscribe();
+  assert.equal(emitter.listenerCount("appsChange"), 0);
+  focusedApp.set(undefined);
+  assert.equal(visible, true);
+});
+
+test("maximized Quill needs a whiteboard view and mock managers may omit queryOne", () => {
+  const focusedApp = stores.writable("plain");
+  const apps = {
+    plain: { kind: "Quill" },
+    annotated: { kind: "Quill", options: { scenePath: "/document" } },
+  };
+  const mockToolbar = observeFocusedToolbar({ manager: { apps }, focusedApp });
+  assert.equal(stores.get(mockToolbar), false);
+  focusedApp.set("annotated");
+  assert.equal(stores.get(mockToolbar), true);
+  focusedApp.set("withProxy");
+  const manager = { apps, queryOne: () => ({ kind: "Quill", view: {} }) };
+  assert.equal(stores.get(observeFocusedToolbar({ manager, focusedApp })), true);
+  assert.equal(stores.get(observeFocusedToolbar(null)), false);
 });
 
 for (const replay of [false, true]) {

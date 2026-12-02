@@ -690,7 +690,7 @@ const fastboard = await createFastboard({
 
 - `@netless/window-manager-maths-kit-extend`：当前联调基线使用 `0.0.3`。
 - `@netless/window-manager-paste-extend`：当前联调基线使用 `0.0.6`。
-- `@netless/app-plyr`：默认 CDN App 版本为 `0.2.13`；full 模式的播放功能仍需专项回归。
+- `@netless/app-plyr` 默认从 OSS 加载 `0.2.13`。iOS 12.5.8 的 Full 真实房间已验证 MP4 播放、暂停和续播。
 
 ### 暂未纳入当前 full 兼容基线
 - `@netless/window-manager-ai-extend`。

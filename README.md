@@ -681,7 +681,7 @@ The following status is based on the current full baseline: full is aligned with
 
 - `@netless/window-manager-maths-kit-extend`: the current regression baseline uses `0.0.3`.
 - `@netless/window-manager-paste-extend`: the current regression baseline uses `0.0.6`.
-- `@netless/app-plyr`: the default CDN app version is `0.2.13`; full-mode playback still needs dedicated regression testing.
+- The default OSS build of `@netless/app-plyr` is `0.2.13`. MP4 playback, pause, and resume passed in a Full room on iOS 12.5.8.
 
 ### Not part of the current full compatibility baseline
 - `@netless/window-manager-ai-extend`.
