@@ -1,4 +1,10 @@
 # Changelog
+## 1.1.11 (2026-12-02)
+- Update White Web SDK to 2.16.64, Window Manager to 1.0.30, Appliance Plugin to 1.1.51, and Slide to 0.2.111.
+- Add Slide registration options and preserve initialization progress callbacks when the Full build hosts Appliance Plugin.
+- Preserve drawing controls when a document is focused before its window is mounted. Support older browsers without a native ResizeObserver.
+- Document room initialization, Slide options, and action queue settings.
+
 ## 1.1.10 (2026-10-12)
 - update `white-web-sdk` to `^2.16.59`, `@netless/window-manager` to `^1.0.25`, `@netless/appliance-plugin` to `^1.1.45`, and `@netless/app-slide` to `^0.2.107`.
 - preserve factory-default parameter sources so dynamic configuration can override Fastboard defaults while explicit host parameters retain priority.
