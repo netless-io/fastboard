@@ -5,10 +5,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@netless/window-manager': ^1.0.25
-  '@netless/appliance-plugin': ^1.1.45
+  '@netless/window-manager': ^1.0.30
+  '@netless/appliance-plugin': ^1.1.50
   '@netless/app-in-mainview-plugin': ^0.0.10
-  white-web-sdk: ^2.16.59
+  white-web-sdk: ^2.16.64
   jspdf: 2.5.1
 
 importers:
@@ -29,13 +29,13 @@ importers:
         version: 0.1.0
       '@netless/app-in-mainview-plugin':
         specifier: ^0.0.10
-        version: 0.0.10(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(white-web-sdk@2.16.59)
+        version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.45
-        version: 1.1.45(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.59)
+        specifier: ^1.1.50
+        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
       '@netless/window-manager':
-        specifier: ^1.0.25
-        version: 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+        specifier: ^1.0.30
+        version: 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       '@sveltejs/vite-plugin-svelte':
         specifier: 2.4.2
         version: 2.4.2(svelte@3.59.2)(vite@4.5.14(@types/node@18.19.130)(sass@1.63.6))
@@ -130,86 +130,86 @@ importers:
   packages/fastboard-core:
     dependencies:
       '@netless/app-slide':
-        specifier: ^0.2.107
-        version: 0.2.107(jspdf@2.5.1)
+        specifier: ^0.2.111
+        version: 0.2.111(jspdf@2.5.1)
       '@netless/synced-store':
         specifier: ^2.0.7
-        version: 2.0.9(white-web-sdk@2.16.59)
+        version: 2.0.9(white-web-sdk@2.16.64)
     devDependencies:
       '@netless/buildtool':
         specifier: workspace:*
         version: link:../buildtool
       '@netless/window-manager':
-        specifier: ^1.0.25
-        version: 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+        specifier: ^1.0.30
+        version: 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       jspdf:
         specifier: 2.5.1
         version: 2.5.1
       white-web-sdk:
-        specifier: ^2.16.59
-        version: 2.16.59
+        specifier: ^2.16.64
+        version: 2.16.64
     optionalDependencies:
       '@netless/app-in-mainview-plugin':
         specifier: ^0.0.10
-        version: 0.0.10(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(white-web-sdk@2.16.59)
+        version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.45
-        version: 1.1.45(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.59)
+        specifier: ^1.1.50
+        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-core-full:
     dependencies:
       '@netless/app-slide':
-        specifier: ^0.2.107
-        version: 0.2.107(jspdf@2.5.1)
+        specifier: ^0.2.111
+        version: 0.2.111(jspdf@2.5.1)
       '@netless/synced-store':
         specifier: ^2.0.7
-        version: 2.0.9(white-web-sdk@2.16.59)
+        version: 2.0.9(white-web-sdk@2.16.64)
     devDependencies:
       '@netless/buildtool':
         specifier: workspace:*
         version: link:../buildtool
       '@netless/window-manager':
-        specifier: ^1.0.25
-        version: 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+        specifier: ^1.0.30
+        version: 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       jspdf:
         specifier: 2.5.1
         version: 2.5.1
       white-web-sdk:
-        specifier: ^2.16.59
-        version: 2.16.59
+        specifier: ^2.16.64
+        version: 2.16.64
     optionalDependencies:
       '@netless/app-in-mainview-plugin':
         specifier: ^0.0.10
-        version: 0.0.10(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(white-web-sdk@2.16.59)
+        version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.45
-        version: 1.1.45(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.59)
+        specifier: ^1.1.50
+        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-core-lite:
     dependencies:
       '@netless/app-slide':
-        specifier: ^0.2.107
-        version: 0.2.107(jspdf@2.5.1)
+        specifier: ^0.2.111
+        version: 0.2.111(jspdf@2.5.1)
       '@netless/synced-store':
         specifier: ^2.0.7
-        version: 2.0.9(white-web-sdk@2.16.59)
+        version: 2.0.9(white-web-sdk@2.16.64)
     devDependencies:
       '@netless/buildtool':
         specifier: workspace:*
         version: link:../buildtool
       '@netless/window-manager':
-        specifier: ^1.0.25
-        version: 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+        specifier: ^1.0.30
+        version: 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       white-web-sdk:
-        specifier: ^2.16.59
-        version: 2.16.59
+        specifier: ^2.16.64
+        version: 2.16.64
     optionalDependencies:
       '@netless/app-in-mainview-plugin':
         specifier: ^0.0.10
-        version: 0.0.10(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(white-web-sdk@2.16.59)
+        version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.45
-        version: 1.1.45(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.59)
+        specifier: ^1.1.50
+        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-full:
     dependencies:
@@ -798,25 +798,25 @@ packages:
   '@netless/app-in-mainview-plugin@0.0.10':
     resolution: {integrity: sha512-uzSy8VxunxitjPsZ+acGapmFc1Z7B9mwYWoJMVQfaYNFJd/ZB0hDxBimdhqq2QXJN1HgcbG/o8idivFowN1xrQ==}
     peerDependencies:
-      '@netless/window-manager': ^1.0.25
-      white-web-sdk: ^2.16.59
+      '@netless/window-manager': ^1.0.30
+      white-web-sdk: ^2.16.64
 
-  '@netless/app-slide@0.2.107':
-    resolution: {integrity: sha512-7siQi+aaJrJSicKC9OinouZn/f0piBo1aM2C0h1h+5eXCEL9vGME3uPyTLDrlwk8HD0mT+tTN4oPNIA1XR+pBQ==}
+  '@netless/app-slide@0.2.111':
+    resolution: {integrity: sha512-43zuOk79MFeXCqg3cZH0f9tNzDWgD3bhSFr5fhfEFcmJ3feGBKFXZyQucEAGZJS62lKfyg7OXbRcTgyI/TcPvQ==}
     peerDependencies:
       jspdf: 2.5.1
     peerDependenciesMeta:
       jspdf:
         optional: true
 
-  '@netless/appliance-plugin@1.1.45':
-    resolution: {integrity: sha512-8I1sQ7qzZPNKdr/ZLtCOrM616X1LFRoLyyIdS8yBe3ylj2GoOKTUgUKbGkGAxAs5JnUU2ypNY85LmJYjuyvYEA==}
+  '@netless/appliance-plugin@1.1.50':
+    resolution: {integrity: sha512-xtCWj2kSpNRm2uti6WS0mlYg7fccOQFlAM+3MRV8OBFauMoM64V3Wp/QN+m7zvKAlFDIEYUjRlKeasqWvARk/w==}
     peerDependencies:
-      '@netless/window-manager': ^1.0.25
+      '@netless/window-manager': ^1.0.30
       markmap-lib: ^0.18.12
       markmap-view: ^0.18.12
       mermaid: ^11.12.2
-      white-web-sdk: ^2.16.59
+      white-web-sdk: ^2.16.64
     peerDependenciesMeta:
       markmap-lib:
         optional: true
@@ -831,16 +831,16 @@ packages:
   '@netless/synced-store@2.0.9':
     resolution: {integrity: sha512-0MMEC62SRYEmOrd3OhqfGPp75GX4obiwnIFLDGnaYLz2cRurSoe5xtmhKJwoiIAzL8DSPfchqCmFYyZE0Ptgsw==}
     peerDependencies:
-      white-web-sdk: ^2.16.59
+      white-web-sdk: ^2.16.64
 
   '@netless/telebox-insider@0.3.2':
     resolution: {integrity: sha512-gUKdZiS3OFjnbTKm+JOLVuYo+3aUezXLdSQUYp8x3GjzF4IcDL1N94aQJl2KG6cUXgiPTsvFZB/tq1ypTeLK0A==}
 
-  '@netless/window-manager@1.0.25':
-    resolution: {integrity: sha512-kbCElJicc7/1b9XJUj08dHRoO5FHf6Sj3TyS0JvJMS0q81gtC4EP+S/Bipzy/pCRKSNKUDj39L6ef1jSZmWKiw==}
+  '@netless/window-manager@1.0.30':
+    resolution: {integrity: sha512-aqxRQ9UL7oVU5bipI7PBzj2FN1e0Xl3E3lnz6Vv5vV5Lcvtsk1Uv3Fa/PFBq9mHRfG78F1XR38GqEhQppOkfiw==}
     peerDependencies:
       jspdf: 2.5.1
-      white-web-sdk: ^2.16.59
+      white-web-sdk: ^2.16.64
     peerDependenciesMeta:
       jspdf:
         optional: true
@@ -2206,6 +2206,7 @@ packages:
 
   markmap-html-parser@0.18.11:
     resolution: {integrity: sha512-+kC5C4sCGntGUhGvTa5VIb5rtM75cSy/VCy3tzZoNAcn2qZGdgYvljN0WvjsOzrEzp+V6XKgwzO0u2TdzNAiOg==}
+    deprecated: Replaced by @markmap/* in 1.0.0. See https://markmap.js.org/docs/migration
     peerDependencies:
       markmap-common: '*'
 
@@ -3013,8 +3014,8 @@ packages:
     engines: {node: '>= 8'}
     hasBin: true
 
-  white-web-sdk@2.16.59:
-    resolution: {integrity: sha512-Ol2oy6oRyd/Iicie+DBP6GzXkOSLAAIOR/gcCWEV2Q5+q5LYdtTk45omYLsKnRuCzsbqvt8dUgPGd5LrGjX4Iw==}
+  white-web-sdk@2.16.64:
+    resolution: {integrity: sha512-6k7FxH4JLysVjtXgavMuZZuw9nEPMV4SYY4dF6j2tbeQdJb/iSfYFg5iBGoiWfSIcPtjS+f5one5XeMBBD9/zw==}
     hasBin: true
     peerDependencies:
       agora-foundation: 3.11.1-rc.1 || 3.11.1
@@ -3425,20 +3426,20 @@ snapshots:
       langium: 4.2.2
     optional: true
 
-  '@netless/app-in-mainview-plugin@0.0.10(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(white-web-sdk@2.16.59)':
+  '@netless/app-in-mainview-plugin@0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)':
     dependencies:
-      '@netless/window-manager': 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+      '@netless/window-manager': 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       eventemitter2: 6.4.9
       lodash: 4.18.1
-      white-web-sdk: 2.16.59
+      white-web-sdk: 2.16.64
 
-  '@netless/app-slide@0.2.107(jspdf@2.5.1)':
+  '@netless/app-slide@0.2.111(jspdf@2.5.1)':
     optionalDependencies:
       jspdf: 2.5.1
 
-  '@netless/appliance-plugin@1.1.45(@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.59)':
+  '@netless/appliance-plugin@1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)':
     dependencies:
-      '@netless/window-manager': 1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)
+      '@netless/window-manager': 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       clipper-lib: 6.4.2
       dom-to-image: 2.6.0
       eventemitter2: 6.4.9
@@ -3451,7 +3452,7 @@ snapshots:
       react-dom: 16.14.0(react@16.14.0)
       react-draggable: 4.5.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       spark-md5: 3.0.2
-      white-web-sdk: 2.16.59
+      white-web-sdk: 2.16.64
       xss: 1.0.15
     optionalDependencies:
       markmap-lib: 0.18.12(markmap-common@0.18.9)
@@ -3460,17 +3461,17 @@ snapshots:
 
   '@netless/canvas-polyfill@0.0.4': {}
 
-  '@netless/synced-store@2.0.9(white-web-sdk@2.16.59)':
+  '@netless/synced-store@2.0.9(white-web-sdk@2.16.64)':
     dependencies:
       lodash-es: 4.18.1
       remitter: 0.3.6
       side-effect-manager: 1.2.2
       value-enhancer: 3.1.5
-      white-web-sdk: 2.16.59
+      white-web-sdk: 2.16.64
 
   '@netless/telebox-insider@0.3.2': {}
 
-  '@netless/window-manager@1.0.25(jspdf@2.5.1)(white-web-sdk@2.16.59)':
+  '@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)':
     dependencies:
       '@juggle/resize-observer': 3.4.0
       '@netless/telebox-insider': 0.3.2
@@ -3479,7 +3480,7 @@ snapshots:
       p-retry: 4.6.2
       uuid: 7.0.3
       video.js: 8.23.7
-      white-web-sdk: 2.16.59
+      white-web-sdk: 2.16.64
     optionalDependencies:
       jspdf: 2.5.1
 
@@ -5860,7 +5861,7 @@ snapshots:
     dependencies:
       isexe: 2.0.0
 
-  white-web-sdk@2.16.59:
+  white-web-sdk@2.16.64:
     dependencies:
       '@juggle/resize-observer': 3.4.0
       '@netless/canvas-polyfill': 0.0.4

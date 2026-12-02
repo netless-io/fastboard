@@ -10,6 +10,38 @@
 
 [@netless/window-manager](https://www.npmjs.com/package/@netless/window-manager) 从1.0.10版本开始, 添加了 [`useBoxesStatus`](https://github.com/netless-io/window-manager/blob/master/README.zh-cn.md#%E7%8B%AC%E7%AB%8B%E7%AE%A1%E7%90%86%E7%AA%97%E5%8F%A3%E7%8A%B6%E6%80%81) 配置用于开启[netless-app](https://github.com/netless-io/netless-app)窗口状态可以独立管理.
 
+## 入房埋点与动态 PPT 配置
+
+通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版使用现有的 `register` 注册自带的 Slide。
+
+```ts
+import { createFastboard, registerSlide } from "@netless/fastboard";
+
+await registerSlide({
+  resourceTimeout: 45_000,
+  resourceMaxRetries: 3,
+  onResourceMaxRetries: (url, error) => {
+    console.warn(url.split("?")[0], error.message);
+  },
+});
+
+const app = await createFastboard({
+  sdkConfig: { appIdentifier, region: "cn-hz" },
+  joinRoom: {
+    uuid,
+    roomToken,
+    uid,
+    callbacks: {
+      onRoomInitializationProgress: event => {
+        console.info(event.stage, event.status, event.elapsedMs);
+      },
+    },
+  },
+});
+```
+
+`resourceTimeout` 的单位为毫秒，省略时使用 Slide 的默认值 15000。Slide 的注册配置由同一 WindowManager 运行时内的房间共享。
+
 ## 目录
 
 - [安装](#install)
