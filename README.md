@@ -14,6 +14,38 @@ Starting with version 1.0.6 fastboard integrates the [@netless/app-in-mainview-p
 
 Starting with version 1.0.10, [@netless/window-manager](https://www.npmjs.com/package/@netless/window-manager) added the [`useBoxesStatus`](https://github.com/netless-io/window-manager/blob/master/README.md#independent-window-state-management) configuration to enable independent management of [netless-app](https://github.com/netless-io/netless-app) window states.
 
+## Room initialization and Slide configuration
+
+Set `joinRoom.callbacks.onRoomInitializationProgress` to receive the initialization events emitted by the SDK and components. Pass `joinRoom.actionQueue` to configure upload scheduling for a room.
+
+```ts
+import { createFastboard, registerSlide } from "@netless/fastboard";
+
+await registerSlide({
+  resourceTimeout: 45_000,
+  resourceMaxRetries: 3,
+  onResourceMaxRetries: (url, error) => {
+    console.warn(url.split("?")[0], error.message);
+  },
+});
+
+const app = await createFastboard({
+  sdkConfig: { appIdentifier, region: "cn-hz" },
+  joinRoom: {
+    uuid,
+    roomToken,
+    uid,
+    callbacks: {
+      onRoomInitializationProgress: event => {
+        console.info(event.stage, event.status, event.elapsedMs);
+      },
+    },
+  },
+});
+```
+
+The standard and Full editions expose `registerSlide`. Call it before creating or joining a board. Each call replaces the previous Slide options for the WindowManager runtime. The timeout is in milliseconds and defaults to 15000. Lite hosts register Slide with `register`. Hosts can also register PDFjs and Quill before joining.
+
 ## Table of Contents
 
 - [Install](#install)

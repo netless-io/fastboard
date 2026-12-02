@@ -42,7 +42,7 @@ const app = await createFastboard({
 });
 ```
 
-`resourceTimeout` 的单位为毫秒，省略时使用 Slide 的默认值 15000。Slide 的注册配置由同一 WindowManager 运行时内的房间共享。
+`resourceTimeout` 的单位为毫秒，省略时使用 Slide 的默认值 15000。每次 `registerSlide` 会替换之前的 Slide 选项，配置由同一 WindowManager 运行时内的房间共享。
 
 ## 目录
 

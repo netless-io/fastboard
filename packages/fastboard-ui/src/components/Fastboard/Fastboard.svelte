@@ -31,13 +31,18 @@
   $: boxState = app?.boxState;
   $: focusedApp = app?.focusedApp;
   $: visibleApps = app?.visibleApps;
+  $: focusedWindow = app && $focusedApp ? app.manager.queryOne($focusedApp) : undefined;
+  $: showFocusedToolbar =
+    focusedWindow &&
+    AppsShowToolbar.includes(focusedWindow.kind) &&
+    (focusedWindow.kind !== "Quill" || Boolean(focusedWindow.view));
 
   $: if (!$writable) {
     layout = "hidden";
   } else if (app?.appInMainViewPlugin) {
     if ($visibleApps && $visibleApps.size > 0) {
-      if ( $boxState === "maximized" ) {
-        if (AppsShowToolbar.some(kind => ($focusedApp || "").includes(kind))) {
+      if ($boxState === "maximized") {
+        if (showFocusedToolbar) {
           layout = "toolbar-only";
         } else {
           layout = "hidden";
@@ -49,7 +54,7 @@
       layout = "visible";
     }
   } else if ($boxState === "maximized") {
-    if ($focusedApp && AppsShowToolbar.some(kind => ($focusedApp || "").includes(kind))) {
+    if (showFocusedToolbar) {
       layout = "toolbar-only";
     } else {
       layout = "hidden";

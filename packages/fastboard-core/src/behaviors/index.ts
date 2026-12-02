@@ -9,13 +9,19 @@ export type {
 } from "@netless/app-slide";
 export { previewSlide, SlideApp, addHooks as addSlideHooks, apps as slideApps };
 
-/** Configure Slide for this WindowManager runtime before creating or joining a board. */
+const hookedEmitters = new WeakSet<Parameters<typeof addHooks>[0]>();
+
+/** Replace the Slide options for this WindowManager runtime before creating or joining a board. */
 export function registerSlide(appOptions: Partial<AppOptions> = {}): Promise<void> {
   return WindowManager.register({
     kind: "Slide",
-    appOptions: { debug: false, ...appOptions },
+    appOptions: { ...appOptions, debug: appOptions.debug ?? false },
     src: SlideApp as any,
-    addHooks,
+    addHooks(emitter) {
+      if (hookedEmitters.has(emitter)) return;
+      addHooks(emitter);
+      hookedEmitters.add(emitter);
+    },
   });
 }
 

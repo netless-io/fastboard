@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync } from "node:fs";
-import { build } from "esbuild";
+import { existsSync, readFileSync } from "node:fs";
+import { build, transformSync } from "esbuild";
 
 // These integration cases use sibling candidate sources in the managed workspace.
 // Standalone Fastboard CI still runs all factory/lifecycle tests without sibling repositories.
@@ -68,7 +68,7 @@ const bundles = await Promise.all(
 
 function runtime({ failStore, failMount, failPlugin, failAppPlugin, failCleanup, dynamicConfig } = {}) {
   const events = [];
-  let mountParams, adaptor, image, joinParams;
+  let mountParams, adaptor, image, joinParams, joinCallbacks;
   const callbacks = {
     on() {},
     off() {
@@ -134,8 +134,9 @@ function runtime({ failStore, failMount, failPlugin, failAppPlugin, failCleanup,
   };
   const sdk = {
     WhiteWebSdk: class {
-      async joinRoom(params) {
+      async joinRoom(params, callbacks) {
         events.push("join");
+        joinCallbacks = callbacks;
         joinParams = mergeDynamicJoinRoomParameters(dynamicConfig?.joinRoom, params);
         displayer.useMultiViews = joinParams.useMultiViews;
         displayer.dynamicConfig = dynamicConfig;
@@ -233,6 +234,7 @@ function runtime({ failStore, failMount, failPlugin, failAppPlugin, failCleanup,
     displayer,
     params: () => mountParams,
     joinParams: () => joinParams,
+    joinCallbacks: () => joinCallbacks,
     adaptor: () => adaptor,
     image: () => image,
   };
@@ -245,6 +247,55 @@ const options = () => ({
   enableAppliancePlugin: {
     cdn: { fullWorkerUrl: "/1.1.44/fullWorker.js", subWorkerUrl: "/1.1.44/subWorker.js" },
   },
+});
+
+test("room forwards initialization callbacks and upload queue options", async () => {
+  const r = runtime();
+  const opts = options();
+  const actionQueue = { enabled: false };
+  const received = [];
+  opts.joinRoom.actionQueue = actionQueue;
+  opts.joinRoom.callbacks = { onRoomInitializationProgress: event => received.push(event) };
+  const app = await r.createFastboard(opts);
+  assert.equal(r.joinParams().actionQueue, actionQueue);
+  assert.equal(r.joinCallbacks(), opts.joinRoom.callbacks);
+  const event = { stage: "appliancePluginInit", status: "success" };
+  r.joinCallbacks().onRoomInitializationProgress(event);
+  assert.equal(received[0], event);
+  await app.destroy();
+});
+
+test("Slide binds hooks once per emitter and replaces prior options", async () => {
+  const source = readFileSync("packages/fastboard-core/src/behaviors/index.ts", "utf8");
+  const { code } = transformSync(source, { format: "cjs", loader: "ts" });
+  const module = { exports: {} };
+  const registered = [];
+  const hooked = [];
+  let emitter = {};
+  const WindowManager = {
+    async register(options) {
+      registered.push(options.appOptions);
+      options.addHooks(emitter);
+    },
+  };
+  const imports = {
+    "@netless/window-manager": { WindowManager },
+    "@netless/app-slide": { default: {}, addHooks: value => hooked.push(value) },
+  };
+  new Function("module", "exports", "require", code)(module, module.exports, name => imports[name]);
+  const { registerSlide } = module.exports;
+  await registerSlide({ resourceTimeout: 45000 });
+  await registerSlide({ debug: undefined });
+  assert.deepEqual(hooked, [emitter]);
+  assert.deepEqual(registered, [
+    { debug: false },
+    { resourceTimeout: 45000, debug: false },
+    { debug: false },
+  ]);
+  emitter = {};
+  await registerSlide({});
+  assert.equal(hooked.length, 2);
+  assert.equal(hooked[1], emitter);
 });
 
 for (const replay of [false, true]) {
