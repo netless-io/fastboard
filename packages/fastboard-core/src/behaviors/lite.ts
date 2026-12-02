@@ -7,6 +7,20 @@ export interface AppsConfig {
 }
 
 const DefaultApps: AppsConfig = {
+  // The standard and Full entries replace this with their bundled Slide registration.
+  Slide: {
+    src: "https://cdn.jsdelivr.net/npm/@netless/app-slide@0.2.111/dist/main.iife.js",
+  },
+  PDFjs: {
+    src: "https://cdn.jsdelivr.net/npm/@netless/app-pdfjs@0.1.6/dist/index.global.js",
+    appOptions: {
+      pdfjsLib: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs",
+      workerSrc: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs",
+    },
+  },
+  Quill: {
+    src: "https://cdn.jsdelivr.net/npm/@netless/app-quill@1.0.0/dist/index.global.js",
+  },
   Monaco: {
     src: "https://netless-app.oss-cn-hangzhou.aliyuncs.com/@netless/app-monaco/0.1.14-beta.1/dist/main.iife.js",
   },
@@ -23,7 +37,7 @@ const DefaultApps: AppsConfig = {
     src: "https://netless-app.oss-cn-hangzhou.aliyuncs.com/@netless/app-embedded-page/0.1.3/dist/main.iife.js",
   },
   Plyr: {
-    src: "https://netless-app.oss-cn-hangzhou.aliyuncs.com/@netless/app-plyr/0.2.12/dist/main.iife.js",
+    src: "https://netless-app.oss-cn-hangzhou.aliyuncs.com/@netless/app-plyr/0.2.13/dist/main.iife.js",
   },
 };
 

@@ -21,7 +21,7 @@
   export let force_show_page_control: boolean | undefined = undefined;
 
   const name = "fastboard";
-  const AppsShowToolbar = ["DocsViewer", "Slide", "PDFjs"];
+  const AppsShowToolbar = ["DocsViewer", "Slide", "PDFjs", "Quill", "Presentation"];
 
   let container: HTMLDivElement;
   let layout: "hidden" | "toolbar-only" | "visible" = "hidden";

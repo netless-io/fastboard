@@ -649,7 +649,7 @@ The following status is based on the current full baseline: full is aligned with
 
 - `@netless/window-manager-maths-kit-extend`: the current regression baseline uses `0.0.3`.
 - `@netless/window-manager-paste-extend`: the current regression baseline uses `0.0.6`.
-- `@netless/app-plyr`: the current regression baseline uses `0.2.12`.
+- `@netless/app-plyr`: the default CDN app version is `0.2.13`; full-mode playback still needs dedicated regression testing.
 
 ### Not part of the current full compatibility baseline
 - `@netless/window-manager-ai-extend`.

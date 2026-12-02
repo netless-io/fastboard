@@ -12,7 +12,9 @@
 
 ## 入房埋点与动态 PPT 配置
 
-通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版使用现有的 `register` 注册自带的 Slide。
+通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版按需加载默认 Slide，也可用 `register` 替换其注册。
+
+默认 App 包含 `DocsViewer`、`Slide`、`PDFjs`、`Quill`、`Presentation` 和 `Plyr`。房间恢复或调用 `manager.addApp` 时，WindowManager 按 App 类型加载。业务可以在入房前用 `register` 自定义这些 App。Plyr 使用 OSS 上的 `@netless/app-plyr@0.2.13`。
 
 ```ts
 import { createFastboard, registerSlide } from "@netless/fastboard";
@@ -688,7 +690,7 @@ const fastboard = await createFastboard({
 
 - `@netless/window-manager-maths-kit-extend`：当前联调基线使用 `0.0.3`。
 - `@netless/window-manager-paste-extend`：当前联调基线使用 `0.0.6`。
-- `@netless/app-plyr`：当前联调基线使用 `0.2.12`。
+- `@netless/app-plyr`：默认 CDN App 版本为 `0.2.13`；full 模式的播放功能仍需专项回归。
 
 ### 暂未纳入当前 full 兼容基线
 - `@netless/window-manager-ai-extend`。
