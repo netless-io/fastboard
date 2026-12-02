@@ -12,9 +12,9 @@
 
 ## 入房埋点与动态 PPT 配置
 
-通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版按需加载默认 Slide，也可用 `register` 替换其注册。
+通过 `joinRoom.callbacks.onRoomInitializationProgress` 记录 SDK 入房和实际初始化的组件事件。每次入房可通过 `joinRoom.actionQueue` 传入队列配置。标准版和 Full 版可以在创建白板前调用 `registerSlide`，为当前 WindowManager 注册 Slide 选项。Lite 版由宿主通过 `register` 注册 Slide。
 
-默认 App 包含 `DocsViewer`、`Slide`、`PDFjs`、`Quill`、`Presentation` 和 `Plyr`。房间恢复或调用 `manager.addApp` 时，WindowManager 按 App 类型加载。业务可以在入房前用 `register` 自定义这些 App。Plyr 使用 OSS 上的 `@netless/app-plyr@0.2.13`。
+宿主可在入房前通过 `register` 配置 `PDFjs` 和 `Quill`。 `DocsViewer` 和 `Presentation` 由 WindowManager 提供。Plyr 使用 OSS 上的 `@netless/app-plyr@0.2.13`。
 
 ```ts
 import { createFastboard, registerSlide } from "@netless/fastboard";
