@@ -20,7 +20,7 @@
   },
   "peerDependencies": {
     "@netless/app-in-mainview-plugin": ">=0.0.10",
-    "@netless/appliance-plugin": ">=1.1.50 <2"
+    "@netless/appliance-plugin": ">=1.1.51 <2"
   },
   "devDependencies": {
     "@netless/buildtool": "workspace:*",
@@ -30,7 +30,7 @@
   },
   "optionalDependencies": {
     "@netless/app-in-mainview-plugin": "^0.0.10",
-    "@netless/appliance-plugin": "^1.1.50"
+    "@netless/appliance-plugin": "^1.1.51"
   },
   "publishConfig": {
     "access": "public",

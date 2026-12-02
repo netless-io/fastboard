@@ -13,7 +13,7 @@ export async function loadApplianceMultiPluginModule(): Promise<{
   ApplianceMultiPlugin: typeof ApplianceMultiPlugin;
 }> {
   const { loadAppliancePluginBridge } = await import("@netless/appliance-plugin/bridge");
-  const runtime = {
+  return loadAppliancePluginBridge({
     toJS,
     autorun,
     isRoom,
@@ -21,6 +21,5 @@ export async function loadApplianceMultiPluginModule(): Promise<{
     InvisiblePlugin,
     RoomPhase,
     reportRoomInitializationProgress,
-  };
-  return loadAppliancePluginBridge(runtime) as Promise<{ ApplianceMultiPlugin: typeof ApplianceMultiPlugin }>;
+  });
 }

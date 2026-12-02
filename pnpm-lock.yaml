@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@netless/window-manager': ^1.0.30
-  '@netless/appliance-plugin': ^1.1.50
+  '@netless/appliance-plugin': ^1.1.51
   '@netless/app-in-mainview-plugin': ^0.0.10
   white-web-sdk: ^2.16.64
   jspdf: 2.5.1
@@ -31,8 +31,8 @@ importers:
         specifier: ^0.0.10
         version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.50
-        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
+        specifier: ^1.1.51
+        version: 1.1.51(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
       '@netless/window-manager':
         specifier: ^1.0.30
         version: 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
@@ -153,8 +153,8 @@ importers:
         specifier: ^0.0.10
         version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.50
-        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
+        specifier: ^1.1.51
+        version: 1.1.51(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-core-full:
     dependencies:
@@ -182,8 +182,8 @@ importers:
         specifier: ^0.0.10
         version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.50
-        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
+        specifier: ^1.1.51
+        version: 1.1.51(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-core-lite:
     dependencies:
@@ -208,8 +208,8 @@ importers:
         specifier: ^0.0.10
         version: 0.0.10(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(white-web-sdk@2.16.64)
       '@netless/appliance-plugin':
-        specifier: ^1.1.50
-        version: 1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
+        specifier: ^1.1.51
+        version: 1.1.51(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)
 
   packages/fastboard-full:
     dependencies:
@@ -809,8 +809,8 @@ packages:
       jspdf:
         optional: true
 
-  '@netless/appliance-plugin@1.1.50':
-    resolution: {integrity: sha512-xtCWj2kSpNRm2uti6WS0mlYg7fccOQFlAM+3MRV8OBFauMoM64V3Wp/QN+m7zvKAlFDIEYUjRlKeasqWvARk/w==}
+  '@netless/appliance-plugin@1.1.51':
+    resolution: {integrity: sha512-fcPO331/3rfV1WxCX8d69MHoSTkowcM8tU9ygNLKO+klWRSj5I3SxREohDtYWoTRdVsmeF1ykCYSVi06NREqCw==}
     peerDependencies:
       '@netless/window-manager': ^1.0.30
       markmap-lib: ^0.18.12
@@ -3437,7 +3437,7 @@ snapshots:
     optionalDependencies:
       jspdf: 2.5.1
 
-  '@netless/appliance-plugin@1.1.50(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)':
+  '@netless/appliance-plugin@1.1.51(@netless/window-manager@1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64))(markmap-lib@0.18.12(markmap-common@0.18.9))(markmap-view@0.18.12(markmap-common@0.18.9))(mermaid@11.14.0)(white-web-sdk@2.16.64)':
     dependencies:
       '@netless/window-manager': 1.0.30(jspdf@2.5.1)(white-web-sdk@2.16.64)
       clipper-lib: 6.4.2
