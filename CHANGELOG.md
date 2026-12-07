@@ -1,4 +1,8 @@
 # Changelog
+## 1.1.12 (2026-12-07)
+- Update White Web SDK to 2.16.65 for the PPT query dependency fix.
+- Update Appliance Plugin to 1.1.52 for the selector dependency and transparency fixes.
+
 ## 1.1.11 (2026-12-02)
 - Update White Web SDK to 2.16.64, Window Manager to 1.0.30, Appliance Plugin to 1.1.51, and Slide to 0.2.111.
 - Add Slide registration options and preserve initialization progress callbacks when the Full build hosts Appliance Plugin.
