@@ -20,18 +20,18 @@
   },
   "peerDependencies": {
     "@netless/app-in-mainview-plugin": ">=0.0.10",
-    "@netless/appliance-plugin": ">=1.1.51 <2",
+    "@netless/appliance-plugin": ">=1.1.52 <2",
     "@netless/window-manager": ">=1.0.30 <2",
-    "white-web-sdk": ">=2.16.64 <3"
+    "white-web-sdk": ">=2.16.65 <3"
   },
   "devDependencies": {
     "@netless/buildtool": "workspace:*",
-    "white-web-sdk": "^2.16.64",
+    "white-web-sdk": "^2.16.65",
     "@netless/window-manager": "^1.0.30"
   },
   "optionalDependencies": {
     "@netless/app-in-mainview-plugin": "^0.0.10",
-    "@netless/appliance-plugin": "^1.1.51"
+    "@netless/appliance-plugin": "^1.1.52"
   },
   "publishConfig": {
     "access": "public",
