@@ -1,6 +1,6 @@
 {
   "name": "@netless/fastboard-core-full",
-  "version": "1.1.12",
+  "version": "1.1.13",
   "description": "Full version of @netless/fastboard-core, with all dependencies bundled.",
   "source": "../fastboard-core/src/full.ts",
   "main": "dist/index.js",
@@ -25,7 +25,7 @@
   "devDependencies": {
     "@netless/buildtool": "workspace:*",
     "jspdf": "^2.5.1",
-    "white-web-sdk": "^2.16.65",
+    "white-web-sdk": "^2.16.66",
     "@netless/window-manager": "^1.0.30"
   },
   "optionalDependencies": {

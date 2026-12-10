@@ -53,7 +53,7 @@
       "@netless/window-manager": "^1.0.30",
       "@netless/appliance-plugin": "^1.1.52",
       "@netless/app-in-mainview-plugin": "^0.0.10",
-      "white-web-sdk": "^2.16.65",
+      "white-web-sdk": "2.16.66",
       "jspdf": "2.5.1"
     },
     "peerDependencyRules": {
