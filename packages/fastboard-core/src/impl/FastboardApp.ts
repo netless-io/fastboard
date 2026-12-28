@@ -95,6 +95,7 @@ class FastboardAppBase<TEventData extends Record<string, any> = any> {
     if (this._destroyed) {
       throw new Error("FastboardApp has been destroyed");
     }
+    if (this._destroyTask) throw new Error("FastboardApp is disconnecting");
   }
 
   /** @internal */
@@ -148,13 +149,24 @@ class FastboardAppBase<TEventData extends Record<string, any> = any> {
   public destroy() {
     if (this._destroyTask) return this._destroyTask;
     if (this._destroyed) return Promise.resolve();
-    this._destroyed = true;
-    return (this._destroyTask = disposeRuntime([
-      () => this.room.disconnect(),
-      () => this.manager.destroy(),
-      () => this.appInMainViewPlugin?.destroy(),
-      () => this.appliancePlugin?.destroy(),
-    ]));
+    return (this._destroyTask = Promise.resolve().then(async () => {
+      try {
+        if (this.room.phase !== "disconnected") await this.room.disconnect();
+        if (this.room.phase !== "disconnected")
+          throw new Error("FastboardApp Room disconnect was not confirmed");
+      } finally {
+        if (this.room.phase === "disconnected") {
+          this._destroyed = true;
+          await disposeRuntime([
+            () => this.manager.destroy(),
+            () => this.appInMainViewPlugin?.destroy(),
+            () => this.appliancePlugin?.destroy(),
+          ]);
+        } else {
+          this._destroyTask = undefined;
+        }
+      }
+    }));
   }
 }
 
@@ -822,9 +834,14 @@ export class FastboardApp<TEventData extends Record<string, any> = any> extends 
   }
 
   override async destroy() {
-    await super.destroy();
-    this.phase.dispose("disconnected");
-    this.writable.dispose(false);
+    try {
+      await super.destroy();
+    } finally {
+      if (this._destroyed) {
+        this.phase.dispose("disconnected");
+        this.writable.dispose(false);
+      }
+    }
   }
 }
 
