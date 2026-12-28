@@ -450,7 +450,7 @@ test("Room disconnect refusal retains the Fastboard instance and permits another
   assert.equal(r.displayer.phase, "connected");
   assert.ok(!r.events.includes("plugin.start"));
   assert.ok(!r.events.includes("manager.destroy"));
-  assert.equal(await app.insertDocs({fileType:"pdf", scenePath:"/docs", scenes:[]}), "committed-id");
+  assert.equal(await app.insertDocs({ fileType: "pdf", scenePath: "/docs", scenes: [] }), "committed-id");
   await Promise.all([app.destroy(), app.destroy()]);
   assert.equal(attempts, 2);
   assert.equal(r.displayer.phase, "disconnected");
