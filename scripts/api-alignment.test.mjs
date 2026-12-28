@@ -437,25 +437,33 @@ for (const replay of [false, true]) {
   });
 }
 
-test("Room disconnect refusal retains the Fastboard instance and permits another attempt", async () => {
-  const r = runtime();
-  const app = await r.createFastboard(options());
-  const disconnect = r.displayer.disconnect;
-  let attempts = 0;
-  r.displayer.disconnect = async () => {
-    if (++attempts === 1) throw new Error("queue drain timed out");
-    await disconnect();
-  };
-  await assert.rejects(app.destroy(), /queue drain timed out/);
-  assert.equal(r.displayer.phase, "connected");
-  assert.ok(!r.events.includes("plugin.start"));
-  assert.ok(!r.events.includes("manager.destroy"));
-  assert.equal(await app.insertDocs({ fileType: "pdf", scenePath: "/docs", scenes: [] }), "committed-id");
-  await Promise.all([app.destroy(), app.destroy()]);
-  assert.equal(attempts, 2);
-  assert.equal(r.displayer.phase, "disconnected");
-  assert.equal(r.events.filter(v => v === "manager.destroy").length, 1);
-});
+for (const outcome of ["rejected", "still-connected"]) {
+  test(`Room disconnect ${outcome} retains the Fastboard instance and permits another attempt`, async () => {
+    const r = runtime();
+    const app = await r.createFastboard(options());
+    const disconnect = r.displayer.disconnect;
+    let attempts = 0;
+    r.displayer.disconnect = async () => {
+      if (++attempts === 1) {
+        if (outcome === "rejected") throw new Error("queue drain timed out");
+        return;
+      }
+      await disconnect();
+    };
+    await assert.rejects(
+      app.destroy(),
+      outcome === "rejected" ? /queue drain timed out/ : /disconnect was not confirmed/
+    );
+    assert.equal(r.displayer.phase, "connected");
+    assert.ok(!r.events.includes("plugin.start"));
+    assert.ok(!r.events.includes("manager.destroy"));
+    assert.equal(await app.insertDocs({ fileType: "pdf", scenePath: "/docs", scenes: [] }), "committed-id");
+    await Promise.all([app.destroy(), app.destroy()]);
+    assert.equal(attempts, 2);
+    assert.equal(r.displayer.phase, "disconnected");
+    assert.equal(r.events.filter(v => v === "manager.destroy").length, 1);
+  });
+}
 
 test("document helpers preserve legacy kind and structured upstream results", async () => {
   const r = runtime();
