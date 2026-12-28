@@ -88,6 +88,7 @@ function runtime({ failStore, failMount, failPlugin, failAppPlugin, failCleanup,
     isPlayable: true,
     disconnect: async () => {
       events.push("disconnect");
+      displayer.phase = "disconnected";
     },
     play() {
       events.push("play");
@@ -424,14 +425,43 @@ for (const replay of [false, true]) {
       if (replay && failure === "failAppPlugin") assert.ok(r.events.includes("plugin.end"));
     });
   }
-  test(`${name}: destroy waits for plugin drain, is idempotent, and continues after cleanup failure`, async () => {
+  test(`${name}: destroy is idempotent and continues after cleanup failure`, async () => {
     const r = runtime({ failCleanup: true });
     const app = await create(r, options());
     await Promise.all([app.destroy(), app.destroy()]);
     assert.equal(r.events.filter(v => v === "manager.destroy").length, 1);
     assert.ok(r.events.indexOf("plugin.end") < r.events.indexOf("manager.destroy"));
     assert.ok(r.events.includes(replay ? "stop" : "disconnect"));
+    if (!replay) assert.ok(r.events.indexOf("disconnect") < r.events.indexOf("plugin.start"));
     assert.throws(() => app.bindContainer({}), /destroyed/);
+  });
+}
+
+for (const outcome of ["rejected", "still-connected"]) {
+  test(`Room disconnect ${outcome} retains the Fastboard instance and permits another attempt`, async () => {
+    const r = runtime();
+    const app = await r.createFastboard(options());
+    const disconnect = r.displayer.disconnect;
+    let attempts = 0;
+    r.displayer.disconnect = async () => {
+      if (++attempts === 1) {
+        if (outcome === "rejected") throw new Error("queue drain timed out");
+        return;
+      }
+      await disconnect();
+    };
+    await assert.rejects(
+      app.destroy(),
+      outcome === "rejected" ? /queue drain timed out/ : /disconnect was not confirmed/
+    );
+    assert.equal(r.displayer.phase, "connected");
+    assert.ok(!r.events.includes("plugin.start"));
+    assert.ok(!r.events.includes("manager.destroy"));
+    assert.equal(await app.insertDocs({ fileType: "pdf", scenePath: "/docs", scenes: [] }), "committed-id");
+    await Promise.all([app.destroy(), app.destroy()]);
+    assert.equal(attempts, 2);
+    assert.equal(r.displayer.phase, "disconnected");
+    assert.equal(r.events.filter(v => v === "manager.destroy").length, 1);
   });
 }
 
